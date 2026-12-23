@@ -30,7 +30,7 @@ IO.readlines("| os command here")
 IO.write("| os command here", "foo")
 ```
 
-While the power of these commands is quite useful, extreme care should be taken when using them in a Rails based application. Usually, its just a bad idea. If need be, an allow-list of possible values should be used and any input should be validated as thoroughly as possible.
+While the power of these commands is quite useful, extreme care should be taken when using them in a Rails based application. Usually, it's just a bad idea. If need be, an allow-list of possible values should be used and any input should be validated as thoroughly as possible.
 
 The guides from [Rails](https://guides.rubyonrails.org/security.html#command-line-injection) and [OWASP](https://owasp.org/www-community/attacks/Command_Injection) contain further information on command injection.
 
@@ -74,7 +74,7 @@ Unfortunately, any field that uses `raw`, `html_safe` or similar like this will 
 
 The method `html_safe` of String is somewhat confusingly named. It means that we know for sure the content of the string is safe to include in HTML without escaping. **This method itself is un-safe!**
 
-If you must accept HTML content from users, consider a markup language for rich text in an application (Examples include: Markdown and textile) and disallow HTML tags. This helps ensures that the input accepted doesn't include HTML content that could be malicious.
+If you must accept HTML content from users, consider a markup language for rich text in an application (Examples include: Markdown and textile) and disallow HTML tags. This helps ensure that the input accepted doesn't include HTML content that could be malicious.
 
 If you cannot restrict your users from entering HTML, consider implementing content security policy to disallow the execution of any JavaScript. And finally, consider using the `#sanitize` method that lets you list allowed tags. Be careful, this method has been shown to be flawed numerous times and will never be a complete solution.
 
@@ -108,7 +108,7 @@ The best practice is to use a database based session, which thankfully is very e
 Project::Application.config.session_store :active_record_store
 ```
 
-There is an [Session Management Cheat Sheet](Session_Management_Cheat_Sheet.md).
+There is a [Session Management Cheat Sheet](Session_Management_Cheat_Sheet.md).
 
 ### Authentication
 
@@ -144,7 +144,7 @@ Next, specify which resources (routes) require authenticated access in routes:
 ``` ruby
 Rails.application.routes.draw do
   authenticate :user do
-    resources :something do  # these resource require authentication
+    resources :something do  # these resources require authentication
       ...
     end
   end
@@ -241,7 +241,7 @@ class ProjectController < ApplicationController
 
 Also note that by default Rails does not provide CSRF protection for any HTTP `GET` request.
 
-**Note:** if you use token authentication only, there is no need to protect from CSRF in controllers like this. If cookie-based authentication is used on some paths, then the protections is still required on them.
+**Note:** if you use token authentication only, there is no need to protect from CSRF in controllers like this. If cookie-based authentication is used on some paths, then the protection is still required on them.
 
 There is a top level OWASP page for [Cross-Site Request Forgery (CSRF)](https://owasp.org/www-community/attacks/csrf).
 
@@ -253,7 +253,7 @@ For example:
 
 `http://www.example.com/redirect?url=http://www.example_commerce_site.com/checkout`
 
-The above request would redirect the user to `http://www.example.com/checkout`. The security concern associated with this functionality is leveraging an organization's trusted brand to phish users and trick them into visiting a malicious site, in our example, `badhacker.com`.
+The above request would redirect the user to `http://www.example_commerce_site.com/checkout`. The security concern associated with this functionality is leveraging an organization's trusted brand to phish users and trick them into visiting a malicious site, in our example, `badhacker.com`.
 
 Example:
 
@@ -295,7 +295,7 @@ Will give this URL:
 
 `http://example.com/redirect?to[status]=200&to[protocol]=javascript:alert(0)//`
 
-The obvious fix for this type of vulnerability is to restrict to specific Top-Level Domains (TLDs), statically define specific sites, or map a key to it's value.
+The obvious fix for this type of vulnerability is to restrict to specific Top-Level Domains (TLDs), statically define specific sites, or map a key to its value.
 
 Example code:
 
@@ -329,7 +329,7 @@ Care should be taken when using user input to determine which view to render. If
 
 ### Cross Origin Resource Sharing
 
-Occasionally, a need arises to share resources with another domain. For example, a file-upload function that sends data via an AJAX request to another domain. In these cases, the same-origin rules followed by web browsers must be sent. Modern browsers, in compliance with HTML5 standards, will allow this to occur but in order to do this; a couple precautions must be taken.
+Occasionally, a need arises to share resources with another domain. For example, a file-upload function that sends data via an AJAX request to another domain. In these cases, the same-origin rules followed by web browsers must be sent. Modern browsers, in compliance with HTML5 standards, will allow this to occur but in order to do this, a couple of precautions must be taken.
 
 When using a nonstandard HTTP construct, such as an atypical Content-Type header, for example, the following applies:
 
